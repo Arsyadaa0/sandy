@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentol Gila — Pentol Pedas Juara Nampol!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        chili: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        },
+                        ember: {
+                            100: '#ffedd5',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        },
+                        pastel: {
+                            cream: '#FFFDF8',
+                            peach: '#FFF5EB',
+                            blush: '#FFE9E6',
+                            sand: '#FBE6D4',
+                            mint: '#ECFDF5',
+                        },
+                        charcoal: {
+                            800: '#2D2626',
+                            900: '#1D1818',
+                            950: '#141010',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar & animations */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF5EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dc2626;
+            border-radius: 9999px;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+            50% { box-shadow: 0 0 22px 5px rgba(249, 115, 22, 0.3); }
+        }
+        .glow-btn {
+            animation: pulseGlow 2.5s infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-pastel-cream text-charcoal-900 font-sans antialiased overflow-x-hidden selection:bg-chili-600 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
+
+    <!-- 1. NAVBAR RESPONSIF -->
+    <header class="sticky top-0 z-40 bg-pastel-cream/95 backdrop-blur-md text-charcoal-900 border-b border-pastel-sand shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3.5">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-chili-600 to-ember-500 flex items-center justify-center shadow-md shadow-chili-600/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl tracking-wide text-charcoal-900 leading-none block">PENTOL <span class="text-chili-600">GILA</span></span>
+                        <span class="text-[10px] uppercase tracking-widest text-ember-600 font-extrabold">Pedas Juara Nampol</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-charcoal-800">
+                    <a href="#menu" class="hover:text-chili-600 transition-colors">Menu</a>
+                    <a href="#level-pedas" class="hover:text-chili-600 transition-colors">Level Pedas</a>
+                    <a href="#promo" class="hover:text-chili-600 transition-colors">Promo</a>
+                    <a href="#kontak" class="hover:text-chili-600 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Cart & Mobile Menu Actions -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-chili-600 hover:bg-chili-700 active:scale-95 text-white px-4 py-2.5 rounded-2xl font-bold text-sm transition-all shadow-md shadow-chili-600/25 cursor-pointer">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cart-badge" class="bg-amber-300 text-charcoal-950 text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center transition-transform">0</span>
+                    </button>
+
+                    <!-- Hamburger Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-pastel-peach hover:bg-pastel-sand text-charcoal-900 border border-pastel-sand transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pastel-peach border-t border-pastel-sand px-4 pt-3 pb-5 space-y-2">
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white font-bold text-charcoal-900">🍢 Katalog Menu</a>
+            <a href="#level-pedas" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white font-bold text-charcoal-900">🌶️ Panduan Level Pedas</a>
+            <a href="#promo" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white font-bold text-charcoal-900">🎟️ Promo & Voucher</a>
+            <a href="#kontak" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white font-bold text-charcoal-900">📍 Kontak & Lokasi</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (WARNA PASTEL HANGAT & MODERN) -->
+    <section id="beranda" class="relative bg-gradient-to-br from-pastel-peach via-pastel-blush to-pastel-sand/70 text-charcoal-900 overflow-hidden border-b border-pastel-sand">
+        <!-- Decorative Soft Pastel Orbs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-ember-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-80 h-80 bg-chili-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-chili-200 text-chili-700 text-xs sm:text-sm font-extrabold tracking-wide shadow-xs">
+                        <i class="fa-solid fa-pepper-hot text-chili-600"></i>
+                        <span>95% Daging Sapi Asli • Sambal Rawit Segar Setiap Hari</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-charcoal-900">
+                        Sensasi Pentol Kenyal dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-chili-600 via-ember-600 to-chili-700">Sambal Pedas Nampol!</span>
+                    </h1>
+
+                    <p class="text-charcoal-800/80 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        Dibuat dari daging sapi pilihan tanpa bahan pengawet, disiram bumbu mercon racikan rahasia yang bikin nagih. Bebas atur sendiri level pedasmu dari Level 0 sampai Level 4!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-chili-600 to-ember-500 hover:from-chili-700 hover:to-ember-600 text-white font-extrabold px-8 py-4 rounded-2xl text-base shadow-lg shadow-chili-600/25 glow-btn transition-all active:scale-95">
+                            <i class="fa-solid fa-fire"></i>
+                            <span>Pesan Sekarang</span>
+                        </a>
+                        <a href="https://www.instagram.com/pentol.gila_?hvrq=bzhwNHI4ajF2b3Y1" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-pastel-cream border-2 border-chili-200 text-charcoal-900 font-extrabold px-7 py-3.5 rounded-2xl text-base shadow-xs transition-all">
+                            <i class="fa-brands fa-instagram text-pink-600 text-xl"></i>
+                            <span>Follow IG @pentol.gila_</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Trust Badges -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-chili-200/70 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl text-chili-600">4.9/5</p>
+                            <p class="text-xs text-charcoal-800/75 font-semibold">Rating 2.500+ Pembeli</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl text-ember-600">100%</p>
+                            <p class="text-xs text-charcoal-800/75 font-semibold">Halal & Fresh Harian</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl text-chili-700">5 Level</p>
+                            <p class="text-xs text-charcoal-800/75 font-semibold">Tingkat Kepedasan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Illustration Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <div class="bg-white/85 backdrop-blur-md border-2 border-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-ember-500/10 relative">
+                            <div class="absolute -top-4 -right-3 bg-gradient-to-r from-amber-400 to-ember-400 text-charcoal-950 font-extrabold text-xs px-4 py-2 rounded-2xl shadow-md rotate-6">
+                                TERLARIS HARI INI 🔥
+                            </div>
+
+                            <!-- Vector Illustration Bowl of Spicy Pentol -->
+                            <svg viewBox="0 0 400 310" class="w-full h-auto drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Steam lines -->
+                                <path d="M140 65 Q130 40 145 20" stroke="#F97316" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+                                <path d="M200 55 Q215 30 195 10" stroke="#DC2626" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/>
+                                <path d="M260 67 Q250 43 265 23" stroke="#F97316" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+                                <!-- Chili Peppers around bowl -->
+                                <path d="M65 175 C35 155, 25 115, 55 100 C60 120, 72 145, 82 167 Z" fill="#DC2626"/>
+                                <path d="M55 100 Q48 87 38 90" stroke="#16A34A" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                <path d="M335 170 C365 150, 375 110, 345 95 C340 115, 328 140, 318 163 Z" fill="#EF4444"/>
+                                <path d="M345 95 Q352 82 362 85" stroke="#16A34A" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+                                <!-- Spicy Sauce Base -->
+                                <ellipse cx="200" cy="170" rx="135" ry="48" fill="#991B1B"/>
+                                <ellipse cx="200" cy="167" rx="125" ry="42" fill="#DC2626"/>
+
+                                <!-- Pentol Meatballs -->
+                                <circle cx="145" cy="147" r="34" fill="#D97706"/>
+                                <circle cx="145" cy="147" r="34" fill="url(#meatGradHero)"/>
+                                <circle cx="205" cy="135" r="38" fill="#B45309"/>
+                                <circle cx="205" cy="135" r="38" fill="url(#meatGradHero)"/>
+                                <circle cx="258" cy="150" r="33" fill="#D97706"/>
+                                <circle cx="258" cy="150" r="33" fill="url(#meatGradHero)"/>
+                                <circle cx="172" cy="167" r="32" fill="#B45309"/>
+                                <circle cx="232" cy="167" r="31" fill="#92400E"/>
+
+                                <!-- Chili Glaze & Seeds on Pentol -->
+                                <path d="M125 135 Q145 153 165 133" stroke="#B91C1C" stroke-width="7" stroke-linecap="round" fill="none"/>
+                                <path d="M182 120 Q205 143 228 121" stroke="#991B1B" stroke-width="8" stroke-linecap="round" fill="none"/>
+                                <path d="M240 139 Q258 157 275 140" stroke="#B91C1C" stroke-width="6" stroke-linecap="round" fill="none"/>
+                                <circle cx="195" cy="127" r="2.5" fill="#FDE047"/>
+                                <circle cx="212" cy="133" r="2.5" fill="#FDE047"/>
+                                <circle cx="148" cy="143" r="2.5" fill="#FDE047"/>
+                                <circle cx="255" cy="147" r="2.5" fill="#FDE047"/>
+
+                                <!-- Scallions -->
+                                <rect x="160" y="117" width="10" height="5" rx="2" fill="#22C55E" transform="rotate(20 160 117)"/>
+                                <rect x="220" y="113" width="10" height="5" rx="2" fill="#22C55E" transform="rotate(-15 220 113)"/>
+                                <rect x="190" y="151" width="9" height="5" rx="2" fill="#4ADE80" transform="rotate(35 190 151)"/>
+
+                                <!-- Modern Warm Ceramic Bowl -->
+                                <path d="M62 170 C62 250, 125 280, 200 280 C275 280, 338 250, 338 170 Z" fill="#1D1818"/>
+                                <path d="M72 177 C76 240, 130 267, 200 267 C270 267, 324 240, 328 177 Z" fill="#2D2626"/>
+                                <ellipse cx="200" cy="170" rx="138" ry="22" fill="none" stroke="#F97316" stroke-width="4"/>
+
+                                <!-- Bamboo Skewers -->
+                                <line x1="255" y1="120" x2="345" y2="50" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+                                <line x1="230" y1="110" x2="310" y2="37" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+
+                                <defs>
+                                    <radialGradient id="meatGradHero" cx="35%" cy="30%" r="70%">
+                                        <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45"/>
+                                        <stop offset="100%" stop-color="#78350F" stop-opacity="0.65"/>
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+
+                            <div class="mt-2 bg-pastel-peach rounded-2xl p-4 border border-pastel-sand flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-chili-600 font-extrabold uppercase">Menu Favorit</p>
+                                    <p class="font-bold text-charcoal-900 text-base">Pentol Mercon Original</p>
+                                </div>
+                                <span class="bg-chili-600 text-white font-extrabold px-3.5 py-1.5 rounded-xl text-sm">Rp 15.000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KATALOG MENU LENGKAP DENGAN FILTER KATEGORI, SEARCH BAR & PILIHAN LEVEL PEDAS -->
+    <section id="menu" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-chili-100 text-chili-700 font-extrabold text-xs uppercase tracking-wider mb-3">
+                Daftar Menu & Minuman Segar
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl text-charcoal-900 mb-3">
+                Pilih Jagoan Pedasmu!
+            </h2>
+            <p class="text-charcoal-800/75 text-sm sm:text-base">
+                Pilih level kepedasan langsung pada setiap menu sesuai selera sebelum dimasukkan ke keranjang belanja.
+            </p>
+        </div>
+
+        <!-- Search Bar & Category Filters -->
+        <div class="max-w-4xl mx-auto mb-10 space-y-5">
+            <!-- Search Input -->
+            <div class="relative max-w-md mx-auto">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input 
+                    type="text" 
+                    id="menu-search" 
+                    oninput="handleSearch(this.value)" 
+                    placeholder="Cari pentol mercon, urat, keju, es teh..." 
+                    class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border-2 border-pastel-sand focus:border-chili-500 focus:outline-none text-sm font-medium shadow-xs transition"
+                >
+                <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-chili-600 cursor-pointer">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Category Tabs -->
+            <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                <button onclick="filterMenu('Semua')" data-cat="Semua" class="filter-btn active px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-chili-600 text-white shadow-md shadow-chili-600/20 cursor-pointer">
+                    Semua Menu
+                </button>
+                <button onclick="filterMenu('Paket Pentol')" data-cat="Paket Pentol" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-white text-charcoal-800 border border-pastel-sand hover:border-chili-400 cursor-pointer">
+                    🔥 Paket Pentol
+                </button>
+                <button onclick="filterMenu('Pentol Satuan')" data-cat="Pentol Satuan" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-white text-charcoal-800 border border-pastel-sand hover:border-chili-400 cursor-pointer">
+                    🍢 Pentol Satuan
+                </button>
+                <button onclick="filterMenu('Minuman')" data-cat="Minuman" class="filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-white text-charcoal-800 border border-pastel-sand hover:border-chili-400 cursor-pointer">
+                    🧊 Minuman
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Cards Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            <!-- Di-render otomatis via JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-menu-state" class="hidden text-center py-14 bg-white rounded-3xl border border-pastel-sand max-w-lg mx-auto">
+            <div class="w-16 h-16 rounded-2xl bg-pastel-peach text-chili-600 flex items-center justify-center mx-auto mb-3 text-2xl">
+                <i class="fa-solid fa-bowl-food"></i>
+            </div>
+            <h3 class="font-display text-xl text-charcoal-900">Menu tidak ditemukan</h3>
+            <p class="text-sm text-gray-500 mt-1 mb-4">Coba kata kunci lain atau tampilkan semua menu kami.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-chili-600 text-white text-sm font-bold hover:bg-chili-700 transition cursor-pointer">
+                Tampilkan Semua Menu
+            </button>
+        </div>
+    </section>
+
+    <!-- 4. PANDUAN LEVEL KEPEDASAN INTERAKTIF -->
+    <section id="level-pedas" class="py-16 md:py-24 bg-pastel-peach border-y border-pastel-sand relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white text-ember-600 border border-ember-100 font-extrabold text-xs uppercase tracking-wider mb-3">
+                    Skala Kepedasan Pentol Gila
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl text-charcoal-900 mb-3">
+                    Seberapa Kuat Nyalimu?
+                </h2>
+                <p class="text-charcoal-800/75 text-sm sm:text-base">
+                    Klik salah satu level di bawah ini untuk melihat takaran cabai dan komposisi sambalnya.
+                </p>
+            </div>
+
+            <!-- Interactive Level Selector Pills -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-4xl mx-auto mb-8" id="spice-selector-tabs">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Active Spice Detail Card -->
+            <div id="spice-detail-card" class="max-w-4xl mx-auto bg-white border-2 border-pastel-sand rounded-3xl p-6 sm:p-8 shadow-lg shadow-ember-500/5 transition-all">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PROMO & VOUCHER -->
+    <section id="promo" class="py-16 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-r from-chili-600 via-chili-700 to-ember-600 rounded-3xl p-6 sm:p-10 md:p-12 text-white shadow-xl shadow-chili-600/20 relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-15 pointer-events-none">
+                <i class="fa-solid fa-fire-flame-curved text-[220px] -mr-8 -mb-10"></i>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="inline-flex items-center gap-2 bg-white/20 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider text-amber-200">
+                        <i class="fa-solid fa-bolt"></i> Promo Spesial Hari Ini
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl md:text-5xl leading-tight">
+                        Diskon 20% Untuk Pejuang Pedas!
+                    </h2>
+                    <p class="text-white/90 text-sm sm:text-base max-w-xl leading-relaxed">
+                        Salin kode voucher di samping dan masukkan di keranjang belanja untuk langsung mendapatkan potongan 20%. Jangan lupa follow Instagram kami untuk info promo dadakan!
+                    </p>
+                    <div class="pt-1">
+                        <a href="https://www.instagram.com/pentol.gila_?hvrq=bzhwNHI4ajF2b3Y1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-charcoal-900 hover:bg-pastel-cream font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md transition">
+                            <i class="fa-brands fa-instagram text-pink-600 text-lg"></i>
+                            <span>Follow Instagram @pentol.gila_</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-amber-200 font-bold">Kode Voucher</p>
+                                <p id="voucher-code" class="font-display text-2xl sm:text-3xl tracking-wider text-white">PEDASGILA20</p>
+                            </div>
+                            <button onclick="copyVoucher()" class="bg-amber-300 hover:bg-amber-200 active:scale-95 text-charcoal-950 font-extrabold px-4 py-3 rounded-xl text-sm flex items-center gap-2 shadow-md transition cursor-pointer shrink-0">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Kode</span>
+                            </button>
+                        </div>
+                        <p class="text-xs text-white/85 border-t border-white/20 pt-3">
+                            *Berlaku untuk semua menu makanan & minuman. Tempelkan kode di kolom voucher saat checkout di keranjang belanja.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER & KONTAK LENGKAP -->
+    <footer id="kontak" class="bg-charcoal-950 text-gray-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-chili-600 to-ember-500 flex items-center justify-center">
+                            <i class="fa-solid fa-fire-flame-curved text-white text-xl"></i>
+                        </div>
+                        <span class="font-display text-2xl text-white">PENTOL <span class="text-ember-400">GILA</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Spesialis pentol daging sapi asli dengan racikan sambal mercon autentik. Hangat, kenyal, dan pedasnya bikin ketagihan!
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <a href="https://www.instagram.com/pentol.gila_?hvrq=bzhwNHI4ajF2b3Y1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-gradient-to-r hover:from-pink-600 hover:to-amber-500 text-white text-xs font-bold transition">
+                            <i class="fa-brands fa-instagram text-base"></i>
+                            <span>@pentol.gila_</span>
+                        </a>
+                        <a href="https://wa.me/6288989781077" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-emerald-600 text-white text-xs font-bold transition">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>0889-8978-1077</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Jam Operasional -->
+                <div class="space-y-4">
+                    <h3 class="font-display text-lg text-white">Jam Operasional</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex justify-between">
+                            <span>Senin - Kamis</span>
+                            <span class="text-white font-semibold">11.00 - 22.00 WIB</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Jumat - Minggu</span>
+                            <span class="text-amber-300 font-semibold">11.00 - 23.30 WIB</span>
+                        </li>
+                        <li class="pt-2 text-xs text-emerald-400 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            Buka Setiap Hari • Siap Antar & Ambil di Tempat
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kontak & Outlet -->
+                <div class="space-y-4">
+                    <h3 class="font-display text-lg text-white">Kontak Resmi</h3>
+                    <a href="https://wa.me/6288989781077" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-emerald-400 transition flex items-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                        <span>WhatsApp: 0889-8978-1077</span>
+                    </a>
+                    <a href="https://www.instagram.com/pentol.gila_?hvrq=bzhwNHI4ajF2b3Y1" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-pink-400 transition flex items-center gap-2.5">
+                        <i class="fa-brands fa-instagram text-pink-400 text-base"></i>
+                        <span>Instagram: @pentol.gila_</span>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed flex items-start gap-2.5">
+                        <i class="fa-solid fa-location-dot text-chili-500 mt-1"></i>
+                        <span>Jl. Soekarno Hatta No. 88, Lowokwaru, Kota Malang, Jawa Timur</span>
+                    </p>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div class="space-y-4">
+                    <h3 class="font-display text-lg text-white">Navigasi Cepat</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#menu" class="hover:text-ember-400 transition">Katalog Menu Pentol</a></li>
+                        <li><a href="#level-pedas" class="hover:text-ember-400 transition">Panduan Level Kepedasan</a></li>
+                        <li><a href="#promo" class="hover:text-ember-400 transition">Voucher Diskon 20%</a></li>
+                        <li><button onclick="toggleCart(true)" class="hover:text-ember-400 transition cursor-pointer">Buka Keranjang Belanja</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-gray-500">
+                &copy; 2026 Pentol Gila (@pentol.gila_). Seluruh Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 7. DRAWER KERANJANG BELANJA INTERAKTIF -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-charcoal-950/65 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-pastel-cream text-charcoal-900 z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="bg-charcoal-950 text-white px-5 py-4 flex items-center justify-between border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-ember-400 text-xl"></i>
+                <div>
+                    <h3 class="font-display text-xl leading-none">Keranjang Pesanan</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">Atur jumlah, pakai voucher & checkout ke WhatsApp</p>
+                </div>
+            </div>
+            <button onclick="toggleCart(false)" aria-label="Tutup Keranjang" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-chili-600 text-white flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Scrollable Body -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <!-- Cart Items List -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-extrabold text-xs uppercase tracking-wider text-gray-500">Daftar Menu Dipilih</h4>
+                    <button id="clear-cart-btn" onclick="clearCart()" class="text-xs text-chili-600 hover:underline font-bold hidden cursor-pointer">Kosongkan Keranjang</button>
+                </div>
+                <div id="cart-items-container" class="space-y-3">
+                    <!-- Rendered via JS -->
+                </div>
+            </div>
+
+            <!-- Voucher Input & Order Form (Shown when cart is not empty) -->
+            <div id="checkout-form-section" class="space-y-5 pt-4 border-t border-pastel-sand hidden">
+                <!-- Kode Voucher -->
+                <div class="bg-pastel-peach p-4 rounded-2xl border border-pastel-sand">
+                    <label for="input-voucher" class="block text-xs font-extrabold uppercase text-charcoal-800 mb-2">Kode Promo / Voucher (Diskon 20%)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="input-voucher" placeholder="Masukkan: PEDASGILA20" class="flex-1 px-3.5 py-2.5 rounded-xl border border-pastel-sand text-sm font-bold uppercase focus:outline-none focus:border-chili-600 bg-white">
+                        <button type="button" onclick="applyVoucher()" class="bg-charcoal-900 hover:bg-chili-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer">
+                            Gunakan
+                        </button>
+                    </div>
+                    <p id="voucher-status" class="text-xs mt-1.5 font-bold hidden"></p>
+                </div>
+
+                <!-- Data Pemesan -->
+                <div class="space-y-3.5 bg-white p-4 rounded-2xl border border-pastel-sand shadow-2xs">
+                    <h4 class="font-extrabold text-sm text-charcoal-900 flex items-center gap-2">
+                        <i class="fa-solid fa-user-pen text-chili-600"></i> Data Pemesan
+                    </h4>
+
+                    <div>
+                        <label for="cust-name" class="block text-xs font-bold text-gray-700 mb-1">Nama Pemesan *</label>
+                        <input type="text" id="cust-name" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-chili-600 bg-pastel-cream/50">
+                    </div>
+
+                    <div>
+                        <label for="delivery-method" class="block text-xs font-bold text-gray-700 mb-1">Metode Pengambilan *</label>
+                        <select id="delivery-method" onchange="toggleAddressField()" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm font-bold focus:outline-none focus:border-chili-600 bg-pastel-cream/50">
+                            <option value="Delivery">🛵 Delivery (Diantar ke Alamat)</option>
+                            <option value="Ambil di Tempat">🏪 Ambil di Tempat (Take Away)</option>
+                        </select>
+                    </div>
+
+                    <div id="address-wrapper">
+                        <label for="cust-address" class="block text-xs font-bold text-gray-700 mb-1">Alamat Lengkap *</label>
+                        <textarea id="cust-address" rows="2" placeholder="Nama jalan, nomor rumah, kelurahan, patokan..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-chili-600 bg-pastel-cream/50"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="order-notes" class="block text-xs font-bold text-gray-700 mb-1">Catatan Tambahan (Opsional)</label>
+                        <textarea id="order-notes" rows="2" placeholder="Misal: Sambal dipisah, banyakin daun jeruk, tanpa seledri..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-chili-600 bg-pastel-cream/50"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Sticky Footer -->
+        <div id="cart-footer" class="border-t border-pastel-sand bg-white p-5 space-y-3 hidden">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-gray-600">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal" class="font-bold text-charcoal-900">Rp 0</span>
+                </div>
+                <div id="summary-discount-row" class="flex justify-between text-emerald-600 font-bold hidden">
+                    <span>Diskon Voucher (20%)</span>
+                    <span id="summary-discount">- Rp 0</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-charcoal-900 pt-2 border-t border-dashed border-gray-200">
+                    <span>Total Pembayaran</span>
+                    <span id="summary-total" class="text-chili-600 text-lg">Rp 0</span>
+                </div>
+            </div>
+
+            <button onclick="checkoutWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2.5 cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Checkout via WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC (LENGKAP & SELF-CONTAINED) -->
+    <script>
+        // 1. KONFIGURASI TOKO
+        const STORE_WHATSAPP = "6288989781077";
+        const VALID_VOUCHER = "PEDASGILA20";
+        const DISCOUNT_RATE = 0.20;
+
+        // 2. DATA PANDUAN LEVEL KEPEDASAN (LEVEL 0 - LEVEL 4)
+        const SPICE_LEVELS = [
+            {
+                level: 0,
+                name: "Level 0 • Original",
+                shortLabel: "Lv 0",
+                chillies: 0,
+                badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                accentBg: "from-emerald-500 to-teal-500",
+                scoville: "0 SHU (Tidak Pedas)",
+                chiliCount: "0 Cabai Rawit",
+                composition: "Kuah kaldu sapi gurih, bawang putih goreng renyah, seledri segar, dan saus tomat manis pilihan tanpa cabai.",
+                description: "Cocok untuk anak-anak atau penikmat rasa gurih daging sapi asli tanpa sensasi pedas sama sekali."
+            },
+            {
+                level: 1,
+                name: "Level 1 • Pedas Santai",
+                shortLabel: "Lv 1",
+                chillies: 1,
+                badgeColor: "bg-amber-100 text-amber-800 border-amber-200",
+                accentBg: "from-amber-400 to-orange-400",
+                scoville: "± 15.000 SHU",
+                chiliCount: "5 Cabai Rawit Merah",
+                composition: "Tumisan cabai merah keriting & rawit ringan dengan aroma daun jeruk purut yang wangi dan gurih.",
+                description: "Hangat di tenggorokan, pedasnya sopan dan ramah di perut. Pas untuk pemula yang ingin mencoba sambal Pentol Gila."
+            },
+            {
+                level: 2,
+                name: "Level 2 • Pedas Nampol",
+                shortLabel: "Lv 2",
+                chillies: 2,
+                badgeColor: "bg-orange-100 text-orange-800 border-orange-200",
+                accentBg: "from-orange-500 to-chili-500",
+                scoville: "± 45.000 SHU",
+                chiliCount: "12 Cabai Rawit Setan",
+                composition: "Ulekan kasar cabai rawit merah segar, bawang merah tumis, minyak cabai spesial, dan perasan jeruk limau.",
+                description: "Level paling favorit pelanggan! Pedasnya pas nendang di lidah tapi cita rasa daging pentolnya tetap dominan."
+            },
+            {
+                level: 3,
+                name: "Level 3 • Pedas Mercon",
+                shortLabel: "Lv 3",
+                chillies: 3,
+                badgeColor: "bg-chili-100 text-chili-800 border-chili-200",
+                accentBg: "from-chili-600 to-red-700",
+                scoville: "± 85.000 SHU",
+                chiliCount: "25 Cabai Rawit Domba",
+                composition: "Pasta sambal mercon kental dengan biji cabai melimpah, tumis bawang putih cincang, dan kaldu pedas pekat.",
+                description: "Sensasi meledak di mulut! Keringat langsung bercucuran sejak gigitan pertama. Siapkan minuman dingin di sebelahmu!"
+            },
+            {
+                level: 4,
+                name: "Level 4 • Pedas Gila / Mampus",
+                shortLabel: "Lv 4",
+                chillies: 4,
+                badgeColor: "bg-red-900 text-amber-200 border-red-800",
+                accentBg: "from-red-800 to-charcoal-950",
+                scoville: "150.000+ SHU (Ekstrem)",
+                chiliCount: "40+ Cabai Rawit & Carolina Reaper",
+                composition: "Ekstrak cabai rawit pilihan super pedas + bubuk cabai kering sangrai + minyak mercon ekstra pekat.",
+                description: "Khusus master pedas bernyali baja! Rasa pedas ekstrem yang membakar lidah dan bikin ketagihan."
+            }
+        ];
+
+        // 3. DATA KATALOG MENU LENGKAP (9 ITEM: PAKET PENTOL, PENTOL SATUAN, MINUMAN)
+        const MENU_ITEMS = [
+            {
+                id: 1,
+                name: "Pentol Mercon Original",
+                category: "Pentol Satuan",
+                price: 15000,
+                tag: "Terlaris 🔥",
+                isDrink: false,
+                description: "8 butir pentol daging sapi halus kenyal disiram sambal mercon daun jeruk melimpah.",
+                bgGradient: "from-chili-100 to-ember-100",
+                iconType: "mercon"
+            },
+            {
+                id: 2,
+                name: "Pentol Urat Jumbo Pedas",
+                category: "Pentol Satuan",
+                price: 18000,
+                tag: "Kriuk Urat",
+                isDrink: false,
+                description: "2 pentol urat sapi ukuran jumbo + 4 pentol kecil dengan tekstur urat asli yang renyah.",
+                bgGradient: "from-orange-100 to-amber-100",
+                iconType: "urat"
+            },
+            {
+                id: 3,
+                name: "Pentol Keju Lumer Pedas",
+                category: "Pentol Satuan",
+                price: 20000,
+                tag: "Favorit Keju",
+                isDrink: false,
+                description: "6 pentol isi keju mozzarella & cheddar lumer di dalam, berpadu pedasnya sambal gila.",
+                bgGradient: "from-amber-100 to-yellow-100",
+                iconType: "keju"
+            },
+            {
+                id: 4,
+                name: "Pentol Puyuh Sambal Korek",
+                category: "Pentol Satuan",
+                price: 18000,
+                tag: "Gurih Mantap",
+                isDrink: false,
+                description: "5 pentol isi telur puyuh utuh dengan siraman sambal korek bawang putih super wangi.",
+                bgGradient: "from-rose-100 to-orange-100",
+                iconType: "puyuh"
+            },
+            {
+                id: 5,
+                name: "Paket Komplit Pentol Gila",
+                category: "Paket Pentol",
+                price: 28000,
+                tag: "Paling Hemat ⭐",
+                isDrink: false,
+                description: "Isi lengkap: 2 Pentol Urat, 2 Pentol Keju, 2 Pentol Puyuh, 4 Pentol Halus, Tahu & Siomay.",
+                bgGradient: "from-chili-200/70 to-amber-100",
+                iconType: "paket"
+            },
+            {
+                id: 6,
+                name: "Pentol Tahu & Siomay Pedas",
+                category: "Paket Pentol",
+                price: 16000,
+                tag: "Kombinasi",
+                isDrink: false,
+                description: "4 pentol daging + 3 tahu bakso lembut + 3 siomay ayam kukus dibanjiri bumbu pedas.",
+                bgGradient: "from-orange-100 to-rose-100",
+                iconType: "tahusiomay"
+            },
+            {
+                id: 7,
+                name: "Es Teh Manis Jumbo",
+                category: "Minuman",
+                price: 6000,
+                tag: "Segar",
+                isDrink: true,
+                description: "Teh melati seduh asli dengan gula murni dan es batu kristal ukuran gelas jumbo.",
+                bgGradient: "from-amber-100 to-orange-50",
+                iconType: "esteh"
+            },
+            {
+                id: 8,
+                name: "Es Jeruk Segar",
+                category: "Minuman",
+                price: 8000,
+                tag: "Peras Asli",
+                isDrink: true,
+                description: "Perasan jeruk manis segar kaya vitamin C untuk meredakan sensasi pedas di lidah.",
+                bgGradient: "from-yellow-100 to-amber-100",
+                iconType: "esjeruk"
+            },
+            {
+                id: 9,
+                name: "Es Susu Soda",
+                category: "Minuman",
+                price: 12000,
+                tag: "Penetral Pedas",
+                isDrink: true,
+                description: "Perpaduan susu kental manis creamy, sirup cocopandan, dan soda dingin menyegarkan.",
+                bgGradient: "from-pink-100 to-rose-100",
+                iconType: "sususoda"
+            }
+        ];
+
+        // 4. STATE APLIKASI
+        let activeCategory = "Semua";
+        let searchQuery = "";
+        let activeSpiceGuideLevel = 2;
+        let selectedLevelsPerItem = {}; // Menyimpan level pedas pilihan user per menu id
+        let cart = []; // Array item keranjang: { key, id, name, price, spiceLabel, qty, isDrink }
+        let appliedVoucher = null;
+
+        // Inisialisasi default level pedas tiap menu makanan ke Level 2 (Pedas Nampol)
+        MENU_ITEMS.forEach(item => {
+            selectedLevelsPerItem[item.id] = item.isDrink ? null : 2;
+        });
+
+        // 5. HELPER FORMAT RUPIAH
+        function formatRupiah(number) {
+            return "Rp " + Number(number).toLocaleString("id-ID");
+        }
+
+        // 6. HELPER ILUSTRASI SVG TIAP MENU
+        function getMenuIllustrationSVG(type) {
+            switch (type) {
+                case "mercon":
+                    return `
+                    <svg viewBox="0 0 200 130" class="w-36 h-24 mx-auto drop-shadow-md">
+                        <ellipse cx="100" cy="82" rx="68" ry="22" fill="#991B1B"/>
+                        <circle cx="75" cy="65" r="20" fill="#B45309"/>
+                        <circle cx="105" cy="58" r="22" fill="#D97706"/>
+                        <circle cx="128" cy="68" r="19" fill="#92400E"/>
+                        <circle cx="92" cy="78" r="18" fill="#B45309"/>
+                        <path d="M65 58 Q80 72 95 56" stroke="#DC2626" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <path d="M98 48 Q112 64 125 50" stroke="#B91C1C" stroke-width="5" stroke-linecap="round" fill="none"/>
+                        <path d="M35 80 C20 65, 22 45, 38 40 C40 52, 45 65, 48 76 Z" fill="#DC2626"/>
+                        <path d="M165 78 C180 63, 178 43, 162 38 C160 50, 155 63, 152 74 Z" fill="#EF4444"/>
+                    </svg>`;
+                case "urat":
+                    return `
+                    <svg viewBox="0 0 200 130" class="w-36 h-24 mx-auto drop-shadow-md">
+                        <ellipse cx="100" cy="95" rx="60" ry="14" fill="#FED7AA"/>
+                        <circle cx="78" cy="65" r="28" fill="#92400E"/>
+                        <circle cx="124" cy="68" r="26" fill="#78350F"/>
+                        <path d="M64 56 Q78 65 90 54 M68 72 Q80 78 92 68" stroke="#FDE68A" stroke-width="2.5" fill="none" opacity="0.7"/>
+                        <path d="M110 60 Q124 68 136 58 M114 75 Q125 81 135 72" stroke="#FDE68A" stroke-width="2.5" fill="none" opacity="0.7"/>
+                        <path d="M72 44 Q100 62 128 46" stroke="#DC2626" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case "keju":
+                    return `
+                    <svg viewBox="0 0 200 130" class="w-36 h-24 mx-auto drop-shadow-md">
+                        <circle cx="72" cy="68" r="23" fill="#B45309"/>
+                        <circle cx="128" cy="68" r="23" fill="#B45309"/>
+                        <circle cx="100" cy="62" r="27" fill="#D97706"/>
+                        <path d="M84 58 Q100 88 116 58 Z" fill="#FACC15"/>
+                        <circle cx="100" cy="84" r="4" fill="#FACC15"/>
+                        <path d="M78 46 Q100 58 122 46" stroke="#DC2626" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case "puyuh":
+                    return `
+                    <svg viewBox="0 0 200 130" class="w-36 h-24 mx-auto drop-shadow-md">
+                        <circle cx="75" cy="68" r="24" fill="#B45309"/>
+                        <circle cx="125" cy="66" r="25" fill="#92400E"/>
+                        <ellipse cx="125" cy="66" rx="14" ry="17" fill="#FFFBEB"/>
+                        <circle cx="125" cy="68" r="8" fill="#F59E0B"/>
+                        <path d="M62 55 Q85 70 108 55" stroke="#DC2626" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case "paket":
+                    return `
+                    <svg viewBox="0 0 200 130" class="w-36 h-24 mx-auto drop-shadow-md">
+                        <path d="M38 68 C38 104, 68 115, 100 115 C132 115, 162 104, 162 68 Z" fill="#1D1818"/>
+                        <circle cx="72" cy="60" r="18" fill="#B45309"/>
+                        <circle cx="100" cy="54" r="20" fill="#D97706"/>
+                        <circle cx="128" cy="60" r="18" fill="#92400E"/>
+                        <rect x="56" y="42" width="18" height="16" rx="3" fill="#FDE68A"/>
+                        <rect x="124" y="42" width="18" height="16" rx="3" fill="#FCD34D"/>
+                        <path d="M62 56 Q100 72 138 56" stroke="#DC2626" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case "tahusiomay":
+                    return `
+                    <svg viewBox="0 0 200 130" class="w-36 h-24 mx-auto drop-shadow-md">
+                        <polygon points="52,85 88,85 70,45" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                        <rect x="92" y="48" width="32" height="36" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+                        <circle cx="136" cy="68" r="20" fill="#B45309"/>
+                        <path d="M60 66 Q100 80 142 64" stroke="#DC2626" stroke-width="5" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case "esteh":
+                    return `
+                    <svg viewBox="0 0 200 130" class="w-36 h-24 mx-auto drop-shadow-md">
+                        <polygon points="74,32 126,32 118,110 82,110" fill="#D97706" opacity="0.85"/>
+                        <polygon points="74,32 126,32 124,48 76,48" fill="#FDE68A" opacity="0.7"/>
+                        <rect x="85" y="44" width="12" height="12" rx="2" fill="#FFFFFF" opacity="0.75" transform="rotate(12 85 44)"/>
+                        <rect x="102" y="52" width="12" height="12" rx="2" fill="#FFFFFF" opacity="0.75" transform="rotate(-10 102 52)"/>
+                        <line x1="108" y1="15" x2="96" y2="95" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+                    </svg>`;
+                case "esjeruk":
+                    return `
+                    <svg viewBox="0 0 200 130" class="w-36 h-24 mx-auto drop-shadow-md">
+                        <polygon points="74,34 126,34 118,110 82,110" fill="#F97316"/>
+                        <circle cx="126" cy="34" r="14" fill="#FACC15" stroke="#EA580C" stroke-width="2"/>
+                        <rect x="86" y="48" width="12" height="12" rx="2" fill="#FFFFFF" opacity="0.75"/>
+                        <line x1="94" y1="14" x2="102" y2="95" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+                    </svg>`;
+                default:
+                    return `
+                    <svg viewBox="0 0 200 130" class="w-36 h-24 mx-auto drop-shadow-md">
+                        <polygon points="74,34 126,34 118,110 82,110" fill="#F472B6"/>
+                        <polygon points="74,34 126,34 122,58 78,58" fill="#FCE7F3"/>
+                        <circle cx="92" cy="72" r="3" fill="#FFFFFF" opacity="0.8"/>
+                        <circle cx="108" cy="84" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+                        <circle cx="98" cy="95" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+                        <line x1="110" y1="14" x2="95" y2="95" stroke="#EC4899" stroke-width="4" stroke-linecap="round"/>
+                    </svg>`;
+            }
+        }
+
+        // 7. RENDER KATALOG MENU
+        function renderMenu() {
+            const grid = document.getElementById("menu-grid");
+            const emptyState = document.getElementById("empty-menu-state");
+            if (!grid) return;
+
+            const filtered = MENU_ITEMS.filter(item => {
+                const matchCategory = activeCategory === "Semua" || item.category === activeCategory;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    item.description.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(item => {
+                const currentSpice = selectedLevelsPerItem[item.id];
+
+                // Bagian pemilih level pedas untuk makanan vs minuman
+                let spiceSelectorHTML = "";
+                if (item.isDrink) {
+                    spiceSelectorHTML = `
+                        <div class="mb-4">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-mint text-emerald-700 border border-emerald-200 text-xs font-extrabold">
+                                <i class="fa-solid fa-snowflake"></i> Segar / Non-Pedas
+                            </span>
+                        </div>
+                    `;
+                } else {
+                    const levelButtons = SPICE_LEVELS.map(sp => {
+                        const isSelected = currentSpice === sp.level;
+                        const activeClasses = isSelected
+                            ? "bg-chili-600 text-white border-chili-600 shadow-xs scale-105"
+                            : "bg-pastel-cream text-charcoal-800 border-pastel-sand hover:border-chili-400";
+                        return `
+                            <button 
+                                type="button"
+                                onclick="selectItemSpice(${item.id}, ${sp.level})" 
+                                title="${sp.name}"
+                                class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition cursor-pointer ${activeClasses}"
+                            >
+                                Lv ${sp.level}
+                            </button>
+                        `;
+                    }).join("");
+
+                    const selectedSpiceObj = SPICE_LEVELS.find(s => s.level === currentSpice);
+                    spiceSelectorHTML = `
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wide text-gray-500">Pilih Level Pedas:</span>
+                                <span class="text-[11px] font-bold text-chili-600">${selectedSpiceObj ? selectedSpiceObj.name.split("•")[1].trim() : ""}</span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-1.5">
+                                ${levelButtons}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <article class="bg-white rounded-3xl border border-pastel-sand shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+                        <div>
+                            <!-- Card Top Illustration -->
+                            <div class="relative bg-gradient-to-br ${item.bgGradient} pt-6 pb-4 px-5 border-b border-pastel-sand/60">
+                                <span class="absolute top-3.5 left-3.5 bg-white/95 text-charcoal-900 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-2xs">
+                                    ${item.category}
+                                </span>
+                                <span class="absolute top-3.5 right-3.5 bg-chili-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-2xs">
+                                    ${item.tag}
+                                </span>
+                                <div class="group-hover:scale-105 transition-transform duration-300 pt-3">
+                                    ${getMenuIllustrationSVG(item.iconType)}
+                                </div>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="p-5 pb-2">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <h3 class="font-display text-xl text-charcoal-900 leading-snug">${item.name}</h3>
+                                </div>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+                                    ${item.description}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-1">
+                            ${spiceSelectorHTML}
+
+                            <div class="flex items-center justify-between gap-3 pt-3 border-t border-pastel-sand/70">
+                                <div>
+                                    <span class="text-[11px] text-gray-400 font-semibold block">Harga</span>
+                                    <span class="font-display text-xl text-chili-600">${formatRupiah(item.price)}</span>
+                                </div>
+                                <button 
+                                    type="button"
+                                    onclick="addToCart(${item.id})" 
+                                    class="bg-charcoal-900 hover:bg-chili-600 active:scale-95 text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-2xl transition flex items-center gap-2 shadow-sm cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>Tambah ke Keranjang</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // 8. FILTER & SEARCH MENU HANDLERS
+        function filterMenu(category) {
+            activeCategory = category;
+
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                if (btn.getAttribute("data-cat") === category) {
+                    btn.className = "filter-btn active px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-chili-600 text-white shadow-md shadow-chili-600/20 cursor-pointer";
+                } else {
+                    btn.className = "filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-white text-charcoal-800 border border-pastel-sand hover:border-chili-400 cursor-pointer";
+                }
+            });
+
+            renderMenu();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim();
+            const clearBtn = document.getElementById("clear-search-btn");
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove("hidden");
+            } else {
+                clearBtn.classList.add("hidden");
+            }
+            renderMenu();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById("menu-search");
+            input.value = "";
+            handleSearch("");
+        }
+
+        function resetFilters() {
+            clearSearch();
+            filterMenu("Semua");
+        }
+
+        function selectItemSpice(itemId, level) {
+            selectedLevelsPerItem[itemId] = level;
+            renderMenu();
+        }
+
+        // 9. PANDUAN LEVEL KEPEDASAN INTERAKTIF
+        function renderSpiceGuide() {
+            const tabsContainer = document.getElementById("spice-selector-tabs");
+            const detailCard = document.getElementById("spice-detail-card");
+            if (!tabsContainer || !detailCard) return;
+
+            tabsContainer.innerHTML = SPICE_LEVELS.map(sp => {
+                const isActive = sp.level === activeSpiceGuideLevel;
+                const chiliIcons = sp.chillies === 0
+                    ? `<i class="fa-solid fa-leaf text-emerald-500"></i>`
+                    : Array(sp.chillies).fill(`<i class="fa-solid fa-pepper-hot"></i>`).join("");
+
+                return `
+                    <button 
+                        type="button"
+                        onclick="setActiveSpiceGuide(${sp.level})"
+                        class="p-3.5 rounded-2xl border-2 text-center transition-all cursor-pointer ${
+                            isActive
+                                ? "bg-chili-600 text-white border-chili-600 shadow-lg shadow-chili-600/25 -translate-y-1"
+                                : "bg-white text-charcoal-900 border-pastel-sand hover:border-chili-400"
+                        }"
+                    >
+                        <div class="text-xs mb-1 ${isActive ? "text-amber-300" : "text-chili-600"}">${chiliIcons}</div>
+                        <div class="font-display text-base">Level ${sp.level}</div>
+                        <div class="text-[11px] font-semibold opacity-85 truncate">${sp.name.split("•")[1].trim()}</div>
+                    </button>
+                `;
+            }).join("");
+
+            const activeData = SPICE_LEVELS.find(s => s.level === activeSpiceGuideLevel) || SPICE_LEVELS[0];
+            detailCard.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-4 text-center p-6 rounded-2xl bg-gradient-to-br ${activeData.accentBg} text-white shadow-md">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider mb-2">
+                            ${activeData.scoville}
+                        </span>
+                        <h3 class="font-display text-2xl sm:text-3xl mb-1">Level ${activeData.level}</h3>
+                        <p class="font-bold text-sm text-white/95">${activeData.name.split("•")[1].trim()}</p>
+                        <div class="mt-3 pt-3 border-t border-white/20 text-xs font-extrabold">
+                            Takaran: ${activeData.chiliCount}
+                        </div>
+                    </div>
+                    <div class="md:col-span-8 space-y-4">
+                        <div>
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-chili-600 mb-1">Karakter Rasa & Sensasi</h4>
+                            <p class="text-charcoal-900 font-semibold text-base leading-relaxed">${activeData.description}</p>
+                        </div>
+                        <div class="bg-pastel-cream p-4 rounded-2xl border border-pastel-sand">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-ember-600 mb-1">Komposisi Sambal & Bumbu</h4>
+                            <p class="text-sm text-gray-700 leading-relaxed">${activeData.composition}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setActiveSpiceGuide(level) {
+            activeSpiceGuideLevel = level;
+            renderSpiceGuide();
+        }
+
+        // 10. KERANJANG BELANJA & VOUCHER
+        function addToCart(itemId) {
+            const item = MENU_ITEMS.find(m => m.id === itemId);
+            if (!item) return;
+
+            let spiceLabel = "Segar / Non-Pedas";
+            let spiceKey = "drink";
+
+            if (!item.isDrink) {
+                const chosenLevel = selectedLevelsPerItem[itemId] ?? 2;
+                const spiceObj = SPICE_LEVELS.find(s => s.level === chosenLevel);
+                spiceLabel = spiceObj ? spiceObj.name : `Level ${chosenLevel}`;
+                spiceKey = `lv-${chosenLevel}`;
+            }
+
+            const cartKey = `${item.id}_${spiceKey}`;
+            const existing = cart.find(c => c.key === cartKey);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key: cartKey,
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    spiceLabel: spiceLabel,
+                    qty: 1,
+                    isDrink: item.isDrink
+                });
+            }
+
+            updateCartUI();
+            showToast(`"${item.name}" (${spiceLabel}) masuk keranjang!`);
+        }
+
+        function updateItemQty(cartKey, delta) {
+            const idx = cart.findIndex(c => c.key === cartKey);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(cartKey) {
+            cart = cart.filter(c => c.key !== cartKey);
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            appliedVoucher = null;
+            const voucherInput = document.getElementById("input-voucher");
+            const voucherStatus = document.getElementById("voucher-status");
+            if (voucherInput) voucherInput.value = "";
+            if (voucherStatus) voucherStatus.classList.add("hidden");
+            updateCartUI();
+            showToast("Keranjang berhasil dikosongkan.");
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discount = appliedVoucher === VALID_VOUCHER ? Math.round(subtotal * DISCOUNT_RATE) : 0;
+            const total = Math.max(0, subtotal - discount);
+            return { subtotal, discount, total };
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById("cart-badge");
+            const container = document.getElementById("cart-items-container");
+            const formSection = document.getElementById("checkout-form-section");
+            const footer = document.getElementById("cart-footer");
+            const clearBtn = document.getElementById("clear-cart-btn");
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            if (badge) {
+                badge.textContent = totalQty;
+                badge.classList.add("scale-125");
+                setTimeout(() => badge.classList.remove("scale-125"), 200);
+            }
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-white rounded-2xl border border-dashed border-pastel-sand">
+                        <div class="w-14 h-14 rounded-2xl bg-pastel-peach text-chili-600 flex items-center justify-center mx-auto mb-3 text-2xl">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <p class="font-display text-lg text-charcoal-900">Keranjang masih kosong</p>
+                        <p class="text-xs text-gray-500 mt-1 mb-4">Yuk pilih pentol pedas favoritmu dari katalog menu!</p>
+                        <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-xl bg-chili-600 text-white text-xs font-extrabold hover:bg-chili-700 transition cursor-pointer">
+                            Lihat Menu Pentol
+                        </button>
+                    </div>
+                `;
+                formSection.classList.add("hidden");
+                footer.classList.add("hidden");
+                clearBtn.classList.add("hidden");
+                return;
+            }
+
+            formSection.classList.remove("hidden");
+            footer.classList.remove("hidden");
+            clearBtn.classList.remove("hidden");
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-white p-3.5 rounded-2xl border border-pastel-sand flex items-center justify-between gap-3 shadow-2xs">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-bold text-sm text-charcoal-900 truncate">${item.name}</h5>
+                        <span class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                            item.isDrink ? "bg-emerald-50 text-emerald-700" : "bg-chili-50 text-chili-700"
+                        }">
+                            ${item.spiceLabel}
+                        </span>
+                        <p class="text-xs font-extrabold text-charcoal-800 mt-1">
+                            ${formatRupiah(item.price * item.qty)}
+                            <span class="text-[11px] font-normal text-gray-400">(${formatRupiah(item.price)}/porsi)</span>
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="updateItemQty('${item.key}', -1)" aria-label="Kurangi" class="w-7 h-7 rounded-lg bg-pastel-peach hover:bg-chili-100 text-charcoal-900 font-extrabold text-xs flex items-center justify-center transition cursor-pointer">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="w-6 text-center font-extrabold text-sm">${item.qty}</span>
+                        <button onclick="updateItemQty('${item.key}', 1)" aria-label="Tambah" class="w-7 h-7 rounded-lg bg-pastel-peach hover:bg-chili-100 text-charcoal-900 font-extrabold text-xs flex items-center justify-center transition cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <button onclick="removeCartItem('${item.key}')" aria-label="Hapus Item" class="w-7 h-7 rounded-lg text-gray-400 hover:text-chili-600 hover:bg-chili-50 flex items-center justify-center ml-1 transition cursor-pointer">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+
+            const { subtotal, discount, total } = calculateTotals();
+            document.getElementById("summary-subtotal").textContent = formatRupiah(subtotal);
+            document.getElementById("summary-total").textContent = formatRupiah(total);
+
+            const discountRow = document.getElementById("summary-discount-row");
+            if (discount > 0) {
+                discountRow.classList.remove("hidden");
+                document.getElementById("summary-discount").textContent = "- " + formatRupiah(discount);
+            } else {
+                discountRow.classList.add("hidden");
+            }
+        }
+
+        function copyVoucher() {
+            const code = VALID_VOUCHER;
+            const tempInput = document.createElement("input");
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            // Otomatis isikan ke input voucher di keranjang
+            const cartVoucherInput = document.getElementById("input-voucher");
+            if (cartVoucherInput) {
+                cartVoucherInput.value = code;
+            }
+            showToast(`Kode voucher "${code}" berhasil disalin!`);
+        }
+
+        function applyVoucher() {
+            const input = document.getElementById("input-voucher");
+            const status = document.getElementById("voucher-status");
+            const code = input.value.trim().toUpperCase();
+
+            status.classList.remove("hidden", "text-emerald-600", "text-chili-600");
+
+            if (code === VALID_VOUCHER) {
+                appliedVoucher = VALID_VOUCHER;
+                status.textContent = "✅ Voucher PEDASGILA20 aktif! Hemat 20% berhasil diterapkan.";
+                status.classList.add("text-emerald-600");
+                showToast("Voucher diskon 20% berhasil dipakai!");
+            } else {
+                appliedVoucher = null;
+                status.textContent = "❌ Kode voucher tidak valid. Coba masukkan: PEDASGILA20";
+                status.classList.add("text-chili-600");
+            }
+            updateCartUI();
+        }
+
+        // 11. DRAWER & FORM INTERACTION
+        function toggleCart(open) {
+            const overlay = document.getElementById("cart-overlay");
+            const drawer = document.getElementById("cart-drawer");
+            if (open) {
+                overlay.classList.remove("hidden");
+                requestAnimationFrame(() => {
+                    drawer.classList.remove("translate-x-full");
+                });
+            } else {
+                drawer.classList.add("translate-x-full");
+                setTimeout(() => {
+                    overlay.classList.add("hidden");
+                }, 280);
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        function toggleAddressField() {
+            const method = document.getElementById("delivery-method").value;
+            const addressWrapper = document.getElementById("address-wrapper");
+            if (method === "Delivery") {
+                addressWrapper.classList.remove("hidden");
+            } else {
+                addressWrapper.classList.add("hidden");
+            }
+        }
+
+        // 12. CHECKOUT WHATSAPP (LANGSUNG KE 0889-8978-1077)
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Keranjang masih kosong! Pilih menu dulu ya.");
+                return;
+            }
+
+            const custName = document.getElementById("cust-name").value.trim();
+            const method = document.getElementById("delivery-method").value;
+            const address = document.getElementById("cust-address").value.trim();
+            const notes = document.getElementById("order-notes").value.trim();
+
+            if (!custName) {
+                showToast("⚠️ Mohon isi Nama Pemesan terlebih dahulu!");
+                document.getElementById("cust-name").focus();
+                return;
+            }
+
+            if (method === "Delivery" && !address) {
+                showToast("⚠️ Mohon isi Alamat Lengkap untuk pengiriman Delivery!");
+                document.getElementById("cust-address").focus();
+                return;
+            }
+
+            const { subtotal, discount, total } = calculateTotals();
+
+            const itemLines = cart.map((item, index) => {
+                return `${index + 1}. *${item.name}* (${item.spiceLabel}) x${item.qty} = ${formatRupiah(item.price * item.qty)}`;
+            }).join("\n");
+
+            let message = `Halo Admin *PENTOL GILA*! 🔥\nSaya mau pesan pentol pedas dengan rincian berikut:\n\n`;
+            message += `👤 *Nama Pemesan:* ${custName}\n`;
+            message += `🚚 *Metode:* ${method}\n`;
+            if (method === "Delivery") {
+                message += `📍 *Alamat:* ${address}\n`;
+            }
+            if (notes) {
+                message += `📝 *Catatan:* ${notes}\n`;
+            }
+            message += `\n*--- DAFTAR PESANAN ---*\n${itemLines}\n\n`;
+            message += `Subtotal: ${formatRupiah(subtotal)}\n`;
+            if (discount > 0) {
+                message += `Diskon Voucher (${appliedVoucher}): -${formatRupiah(discount)}\n`;
+            }
+            message += `💰 *TOTAL BAYAR: ${formatRupiah(total)}*\n\n`;
+            message += `Terima kasih! Ditunggu konfirmasinya ya 🙏`;
+
+            const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        // 13. NOTIFIKASI TOAST ELEGAN (PENGGANTI ALERT)
+        function showToast(text) {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+
+            const toast = document.createElement("div");
+            toast.className = "bg-charcoal-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all duration-300 opacity-0 translate-y-2";
+            toast.innerHTML = `<i class="fa-solid fa-fire text-ember-400"></i><span>${text}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove("opacity-0", "translate-y-2");
+            });
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // 14. INISIALISASI SAAT DOM SIAP
+        document.addEventListener("DOMContentLoaded", () => {
+            renderMenu();
+            renderSpiceGuide();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
